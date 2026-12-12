@@ -8,7 +8,7 @@
  * and runs the timers.
  */
 
-const TC_VERSION = "1.6.0";
+const TC_VERSION = "1.6.1";
 
 /* Which domains can be scheduled and which words fit their on/off actions. */
 const TC_DOMAINS = {
@@ -142,6 +142,9 @@ const TC_I18N = {
     "error": "Something went wrong: {msg}",
     "cfg_title": "Title",
     "cfg_entities": "Only these devices (empty = all devices)",
+    "cfg_view": "View",
+    "view_list": "Standard",
+    "view_week": "Week overview",
     "verbs": {
       "turn_on": "Turn on",
       "turn_off": "Turn off",
@@ -255,6 +258,9 @@ const TC_I18N = {
     "error": "Er ging iets mis: {msg}",
     "cfg_title": "Titel",
     "cfg_entities": "Alleen deze apparaten (leeg = alle apparaten)",
+    "cfg_view": "Weergave",
+    "view_list": "Standaard",
+    "view_week": "Weekoverzicht",
     "verbs": {
       "turn_on": "Aanzetten",
       "turn_off": "Uitzetten",
@@ -368,6 +374,9 @@ const TC_I18N = {
     "error": "出错了：{msg}",
     "cfg_title": "标题",
     "cfg_entities": "仅这些设备（留空 = 全部设备）",
+    "cfg_view": "视图",
+    "view_list": "标准",
+    "view_week": "每周概览",
     "verbs": {
       "turn_on": "打开",
       "turn_off": "关闭",
@@ -481,6 +490,9 @@ const TC_I18N = {
     "error": "कुछ गलत हो गया: {msg}",
     "cfg_title": "शीर्षक",
     "cfg_entities": "केवल ये डिवाइस (खाली = सभी डिवाइस)",
+    "cfg_view": "दृश्य",
+    "view_list": "सामान्य",
+    "view_week": "साप्ताहिक अवलोकन",
     "verbs": {
       "turn_on": "चालू करें",
       "turn_off": "बंद करें",
@@ -594,6 +606,9 @@ const TC_I18N = {
     "error": "Algo salió mal: {msg}",
     "cfg_title": "Título",
     "cfg_entities": "Solo estos dispositivos (vacío = todos)",
+    "cfg_view": "Vista",
+    "view_list": "Estándar",
+    "view_week": "Vista semanal",
     "verbs": {
       "turn_on": "Encender",
       "turn_off": "Apagar",
@@ -707,6 +722,9 @@ const TC_I18N = {
     "error": "حدث خطأ ما: {msg}",
     "cfg_title": "العنوان",
     "cfg_entities": "هذه الأجهزة فقط (فارغ = كل الأجهزة)",
+    "cfg_view": "طريقة العرض",
+    "view_list": "عادي",
+    "view_week": "نظرة أسبوعية",
     "verbs": {
       "turn_on": "تشغيل",
       "turn_off": "إيقاف",
@@ -820,6 +838,9 @@ const TC_I18N = {
     "error": "Une erreur est survenue : {msg}",
     "cfg_title": "Titre",
     "cfg_entities": "Seulement ces appareils (vide = tous)",
+    "cfg_view": "Affichage",
+    "view_list": "Standard",
+    "view_week": "Vue de la semaine",
     "verbs": {
       "turn_on": "Allumer",
       "turn_off": "Éteindre",
@@ -933,6 +954,9 @@ const TC_I18N = {
     "error": "কিছু ভুল হয়েছে: {msg}",
     "cfg_title": "শিরোনাম",
     "cfg_entities": "শুধু এই ডিভাইসগুলো (খালি = সব)",
+    "cfg_view": "দৃশ্য",
+    "view_list": "সাধারণ",
+    "view_week": "সাপ্তাহিক সারসংক্ষেপ",
     "verbs": {
       "turn_on": "চালু করুন",
       "turn_off": "বন্ধ করুন",
@@ -1046,6 +1070,9 @@ const TC_I18N = {
     "error": "Algo deu errado: {msg}",
     "cfg_title": "Título",
     "cfg_entities": "Só estes dispositivos (vazio = todos)",
+    "cfg_view": "Visualização",
+    "view_list": "Padrão",
+    "view_week": "Visão semanal",
     "verbs": {
       "turn_on": "Ligar",
       "turn_off": "Desligar",
@@ -1159,6 +1186,9 @@ const TC_I18N = {
     "error": "Что-то пошло не так: {msg}",
     "cfg_title": "Заголовок",
     "cfg_entities": "Только эти устройства (пусто = все)",
+    "cfg_view": "Вид",
+    "view_list": "Обычный",
+    "view_week": "Обзор недели",
     "verbs": {
       "turn_on": "Включить",
       "turn_off": "Выключить",
@@ -1272,6 +1302,9 @@ const TC_I18N = {
     "error": "کچھ غلط ہو گیا: {msg}",
     "cfg_title": "عنوان",
     "cfg_entities": "صرف یہ ڈیوائسز (خالی = سب)",
+    "cfg_view": "منظر",
+    "view_list": "معیاری",
+    "view_week": "ہفتہ وار جائزہ",
     "verbs": {
       "turn_on": "آن کریں",
       "turn_off": "بند کریں",
@@ -1385,6 +1418,9 @@ const TC_I18N = {
     "error": "Terjadi kesalahan: {msg}",
     "cfg_title": "Judul",
     "cfg_entities": "Hanya perangkat ini (kosong = semua)",
+    "cfg_view": "Tampilan",
+    "view_list": "Standar",
+    "view_week": "Ringkasan mingguan",
     "verbs": {
       "turn_on": "Nyalakan",
       "turn_off": "Matikan",
@@ -1984,12 +2020,14 @@ class TimercardCard extends HTMLElement {
           </label>
         </div>
         <div class="devices">${devices}</div>
+        ${this._config.view === "week" ? `
+        ${this._renderWeek(groups, shows)}` : `
         <div class="groups">${events}</div>
         ${bar}
         <div class="timer-bottom">
           <div class="daypills">${names.map((n, i) => `<span class="${days.has(i) ? "on" : ""}">${tcEsc(n)}</span>`).join("")}</div>
           <ha-icon class="edit-icon" icon="mdi:pencil"></ha-icon>
-        </div>
+        </div>`}
         ${status ? `<div class="status">${status}</div>` : ""}
       </div>`;
   }
@@ -2055,6 +2093,58 @@ class TimercardCard extends HTMLElement {
       segs = `<div class="mark" style="left:${pct(on)}"></div>`;
     }
     return segs;
+  }
+
+  /**
+   * Week overview (like a Loxone switching clock): a row per weekday with a
+   * 24 h bar and that day's time slots. A slot past midnight continues on the
+   * next day's row.
+   */
+  _renderWeek(groups, shows) {
+    const pct = (m) => `${((m / 1440) * 100).toFixed(2)}%`;
+    const rows = Array.from({ length: 7 }, () => ({ segs: [], marks: [], texts: [] }));
+    const fmt = (m, approx) => `${approx ? "≈" : ""}${this._fmtHHMM(tcHHMM(m))}`;
+    const isSun = (spec) => spec && (spec.type || "time") !== "time" && spec.mode !== "duration";
+    for (let day = 0; day < 7; day += 1) {
+      const group = groups.find((g) => g.days.includes(day));
+      if (!group) continue;
+      for (const slot of group.slots) {
+        const show = shows(slot);
+        const on = show !== "off" ? this._minuteOf(slot, "on") : null;
+        const off = show !== "on" ? this._minuteOf(slot, "off") : null;
+        if (show === "both" && on !== null && off !== null) {
+          if (off > on) rows[day].segs.push([on, off]);
+          else {
+            rows[day].segs.push([on, 1440]);
+            rows[(day + 1) % 7].segs.push([0, off]);
+          }
+          rows[day].texts.push(`${fmt(on, isSun(slot.on))}–${fmt(off, isSun(slot.off))}`);
+        } else if (show === "on" && on !== null) {
+          rows[day].marks.push([on, "on"]);
+          rows[day].texts.push(fmt(on, isSun(slot.on)));
+        } else if (show === "off" && off !== null) {
+          rows[day].marks.push([off, "off"]);
+          rows[day].texts.push(fmt(off, isSun(slot.off)));
+        }
+      }
+    }
+    const names = this._dayNames("short").map((n) => n.charAt(0).toUpperCase() + n.slice(1).replace(/\.$/, ""));
+    const today = this._todayWeekday();
+    const now = this._parts(new Date().toISOString()).minutes;
+    return `
+      <div class="week" aria-label="${tcEsc(this._t("view_week"))}">
+        <div class="week-row week-head"><span></span><div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><span></span></div>
+        ${rows.map((row, day) => `
+          <div class="week-row ${day === today ? "today" : ""} ${row.segs.length || row.marks.length ? "" : "no-slot"}">
+            <span class="wd">${tcEsc(names[day])}</span>
+            <div class="track">
+              ${row.segs.map(([a, b]) => `<div class="seg" style="left:${pct(a)};width:${pct(Math.max(b - a, 6))}"></div>`).join("")}
+              ${row.marks.map(([m, kind]) => `<div class="mark ${kind === "off" ? "off" : ""}" style="left:${pct(m)}"></div>`).join("")}
+              ${day === today ? `<div class="now" style="left:${pct(now)}"></div>` : ""}
+            </div>
+            <span class="wtimes">${row.texts.length ? tcEsc(row.texts.join(" · ")) : "–"}</span>
+          </div>`).join("")}
+      </div>`;
   }
 
   _barHTML(segs) {
@@ -3228,6 +3318,28 @@ const TC_STYLES = `
   .bar .ticks { display: flex; justify-content: space-between; font-size: .65rem; color: var(--tc-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
   .timer-bottom { display: flex; align-items: center; gap: 8px; }
+
+  /* Week overview */
+  .week { display: flex; flex-direction: column; gap: 4px; direction: ltr; container-type: inline-size; }
+  .week-row { display: grid; grid-template-columns: 2.4em 1fr minmax(0, auto); align-items: center; gap: 8px; }
+  .week-row .wd { font-size: .8rem; font-weight: 600; color: var(--tc-muted); }
+  .week-row .track { position: relative; height: 12px; border-radius: 4px; background: var(--tc-soft); overflow: hidden; }
+  .week-row .seg { position: absolute; top: 0; bottom: 0; background: var(--tc-on); border-radius: 3px; opacity: .85; }
+  .week-row .mark { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--tc-on); border-radius: 2px; }
+  .week-row .mark.off { background: var(--tc-off); }
+  .week-row .now { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--tc-text); opacity: .6; }
+  .week-row .wtimes { font-size: .78rem; color: var(--tc-muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
+  .week-row.today .wd, .week-row.today .wtimes { color: var(--tc-text); }
+  .week-row.today .track { box-shadow: 0 0 0 1px var(--tc-accent); }
+  .week-row.no-slot .wtimes { opacity: .6; }
+  .week-head .ticks { display: flex; justify-content: space-between; font-size: .65rem; color: var(--tc-muted); }
+  .timer.paused .week { opacity: .45; }
+  /* Narrow card: the times go under the bar */
+  @container (max-width: 380px) {
+    .week-row { grid-template-columns: 2.4em 1fr; row-gap: 2px; }
+    .week-row .wtimes { grid-column: 2; text-align: start; white-space: normal; }
+    .week-head > span:last-child { display: none; }
+  }
   .daypills { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
   .daypills span {
     width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -3445,11 +3557,13 @@ class TimercardCardEditor extends HTMLElement {
       this._form.computeLabel = (s) => ({
         title: strings.cfg_title || TC_I18N.en.cfg_title,
         entities: strings.cfg_entities || TC_I18N.en.cfg_entities,
+        view: strings.cfg_view || TC_I18N.en.cfg_view,
       })[s.name];
       this._form.addEventListener("value-changed", (ev) => {
         const value = { ...ev.detail.value };
         if (!value.title) delete value.title;
         if (!value.entities || !value.entities.length) delete value.entities;
+        if (!value.view || value.view === "list") delete value.view;
         this._config = { ...value, type: this._config.type };
         this.dispatchEvent(new CustomEvent("config-changed", {
           detail: { config: this._config }, bubbles: true, composed: true,
@@ -3461,6 +3575,18 @@ class TimercardCardEditor extends HTMLElement {
     this._form.data = this._config;
     this._form.schema = [
       { name: "title", selector: { text: {} } },
+      {
+        name: "view",
+        selector: {
+          select: {
+            mode: "dropdown",
+            options: [
+              { value: "list", label: strings.view_list || TC_I18N.en.view_list },
+              { value: "week", label: strings.view_week || TC_I18N.en.view_week },
+            ],
+          },
+        },
+      },
       {
         name: "entities",
         selector: { entity: { multiple: true, filter: [{ domain: Object.keys(TC_DOMAINS) }] } },

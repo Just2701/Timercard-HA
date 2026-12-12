@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1
+
+- New card option **View → Week overview**, like a Loxone switching clock:
+  every timer shows a row per weekday (Mon–Sun) with a 24-hour bar and that
+  day's time slots, e.g. "07:30–09:00 · 15:34–23:30". A slot past midnight
+  continues on the next day's row; today is highlighted with a line at the
+  current time. Set it in the card settings, or `view: week` in YAML.
+
 ## 1.6.0
 
 - **Several time slots per day**: one timer can now switch e.g.

@@ -105,6 +105,13 @@ days; remove one with its bin icon.
 For automations, the timer's switch entity has a `periods` attribute; `on`
 and `off` stay equal to the first time slot.
 
+## Week overview (like Loxone)
+
+Set **View → Week overview** in the card settings to see every timer as a
+week: a row per day (Mon–Sun) with a 24-hour bar and that day's time slots
+next to it, like a Loxone switching clock. Today is highlighted. Tap a timer
+to edit it as usual.
+
 ## Different times on some days
 
 At the bottom of **On which days?** there is a switch **Different times on
@@ -137,6 +144,8 @@ shown side by side (2, 3 or more per row).
 ```yaml
 type: custom:timercard-card
 title: Garden            # optional, default "Timers"
+view: week               # optional: "week" = week overview (a row per day,
+                         #   like a Loxone switching clock); default "list"
 entities:                # optional: only these devices can be picked,
   - light.garden_lights  #   and only timers that use them are shown
   - switch.pond_pump
