@@ -16,6 +16,7 @@ from .const import (
     ACTION_ON_OFF,
     ACTIONS,
     DOMAIN,
+    MAX_PERIODS,
     OFF_MODE_DURATION,
     EVENT_OFF,
     EVENT_ON,
@@ -26,6 +27,7 @@ from .const import (
     TIME_TYPES,
 )
 from .manager import TimerManager
+from .schedule import group_periods, slots_overlap
 
 _HHMM = re.compile(r"^([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d)?$")
 
@@ -87,22 +89,58 @@ DAYS_SCHEMA = vol.All(
     lambda days: sorted(set(days)),
 )
 
-OVERRIDE_SCHEMA = vol.Schema(
+PERIOD_SCHEMA = vol.Schema(
     {
-        vol.Required("days"): DAYS_SCHEMA,
         vol.Required("on"): ON_SCHEMA,
         vol.Optional("off", default={"mode": OFF_MODE_NONE}): OFF_SCHEMA,
     }
 )
+PERIODS_SCHEMA = vol.All([PERIOD_SCHEMA], vol.Length(min=1, max=MAX_PERIODS))
+
+
+def _on_or_periods(group: dict[str, Any]) -> dict[str, Any]:
+    if "on" not in group and "periods" not in group:
+        raise vol.Invalid("give 'on' or 'periods'")
+    return group
+
+
+OVERRIDE_SCHEMA = vol.All(
+    vol.Schema(
+        {
+            vol.Required("days"): DAYS_SCHEMA,
+            vol.Optional("on"): ON_SCHEMA,
+            vol.Optional("off", default={"mode": OFF_MODE_NONE}): OFF_SCHEMA,
+            vol.Optional("periods"): PERIODS_SCHEMA,
+        }
+    ),
+    _on_or_periods,
+)
 OVERRIDES_SCHEMA = vol.All([OVERRIDE_SCHEMA], vol.Length(max=6))
+
+
+def _normalize(data: dict[str, Any]) -> None:
+    """Keep "on"/"off" equal to the first time slot.
+
+    Older cards, automations and templates read on/off, so they keep working
+    for timers with several time slots.
+    """
+    for group in [data, *(data.get("overrides") or [])]:
+        if group.get("periods"):
+            group["on"] = group["periods"][0]["on"]
+            group["off"] = group["periods"][0].get("off") or {"mode": OFF_MODE_NONE}
 
 
 def _check_timer(timer: dict[str, Any]) -> str | None:
     """Return an error message for combinations the schema cannot catch."""
-    if timer.get("action") == ACTION_OFF:
-        offs = [timer.get("off") or {}] + [o.get("off") or {} for o in timer.get("overrides") or []]
+    action = timer.get("action", ACTION_ON_OFF)
+    groups = [timer, *(timer.get("overrides") or [])]
+    if action == ACTION_OFF:
+        offs = [off or {} for group in groups for _on, off in group_periods(group)]
         if any(off.get("mode") in (OFF_MODE_DURATION, OFF_MODE_NONE) for off in offs):
             return "A timer that only turns off needs an off time"
+    for group in groups:
+        if overlap := slots_overlap(action, group_periods(group)):
+            return f"Time slots overlap: {overlap[0]} and {overlap[1]}"
     return _check_days(timer)
 
 
@@ -127,6 +165,7 @@ TIMER_FIELDS = {
     vol.Optional("off"): OFF_SCHEMA,
     vol.Optional("options"): OPTIONS_SCHEMA,
     vol.Optional("overrides"): OVERRIDES_SCHEMA,
+    vol.Optional("periods"): PERIODS_SCHEMA,
 }
 
 
@@ -193,7 +232,8 @@ def ws_subscribe(
     {
         vol.Required("type"): "timercard/create",
         vol.Required("entities"): vol.All(cv.entity_ids, vol.Length(min=1)),
-        vol.Required("on"): ON_SCHEMA,
+        vol.Optional("on"): ON_SCHEMA,
+        vol.Optional("periods"): PERIODS_SCHEMA,
         vol.Optional("name", default=""): vol.All(str, vol.Length(max=100)),
         vol.Optional("enabled", default=True): bool,
         vol.Optional("action", default=ACTION_ON_OFF): vol.In(ACTIONS),
@@ -211,6 +251,10 @@ async def ws_create(
     if _not_loaded(connection, msg):
         return
     data = {key: value for key, value in msg.items() if key not in ("id", "type")}
+    if "on" not in data and "periods" not in data:
+        connection.send_error(msg["id"], "invalid_format", "give 'on' or 'periods'")
+        return
+    _normalize(data)
     if error := _check_timer(data):
         connection.send_error(msg["id"], "invalid_format", error)
         return
@@ -241,6 +285,10 @@ async def ws_update(
         for key, value in msg.items()
         if key not in ("id", "type", "timer_id")
     }
+    if ("on" in changes or "off" in changes) and "periods" not in changes:
+        # Only on/off given (e.g. by an older card): that is now the one time slot.
+        changes["periods"] = []
+    _normalize(changes)
     if error := _check_timer({**manager.timers[msg["timer_id"]], **changes}):
         connection.send_error(msg["id"], "invalid_format", error)
         return

@@ -8,7 +8,7 @@
  * and runs the timers.
  */
 
-const TC_VERSION = "1.5.0";
+const TC_VERSION = "1.6.0";
 
 /* Which domains can be scheduled and which words fit their on/off actions. */
 const TC_DOMAINS = {
@@ -109,6 +109,10 @@ const TC_I18N = {
     "need_device": "Choose at least one device.",
     "need_day": "Choose at least one day.",
     "need_day_group": "Choose at least one day for each set of other times.",
+    "slot_n": "Time slot {n}",
+    "add_slot": "Add time slot",
+    "slots_overlap": "Time slots overlap: {a} and {b}.",
+    "slots_sun_hint": "Time slots with sunrise or sunset move through the year and can then overlap. Check the times.",
     "per_day": "Different times on some days",
     "per_day_hint": "For example later in the weekend",
     "main_days": "The times above are used on:",
@@ -218,6 +222,10 @@ const TC_I18N = {
     "need_device": "Kies minstens één apparaat.",
     "need_day": "Kies minstens één dag.",
     "need_day_group": "Kies minstens één dag voor elke set andere tijden.",
+    "slot_n": "Tijdvak {n}",
+    "add_slot": "Tijdvak toevoegen",
+    "slots_overlap": "Tijdvakken overlappen: {a} en {b}.",
+    "slots_sun_hint": "Tijdvakken met zonsopkomst of zonsondergang verschuiven door het jaar en kunnen dan overlappen. Controleer de tijden.",
     "per_day": "Andere tijden op sommige dagen",
     "per_day_hint": "Bijvoorbeeld later in het weekend",
     "main_days": "De tijden hierboven gelden op:",
@@ -327,6 +335,10 @@ const TC_I18N = {
     "need_device": "请至少选择一个设备。",
     "need_day": "请至少选择一天。",
     "need_day_group": "每组其他时间都需要至少选择一天。",
+    "slot_n": "时段 {n}",
+    "add_slot": "添加时段",
+    "slots_overlap": "时段重叠：{a} 和 {b}。",
+    "slots_sun_hint": "使用日出或日落的时段会随季节变化，可能会重叠。请检查时间。",
     "per_day": "某些日子使用不同时间",
     "per_day_hint": "例如周末晚一些",
     "main_days": "上面的时间用于：",
@@ -436,6 +448,10 @@ const TC_I18N = {
     "need_device": "कम से कम एक डिवाइस चुनें।",
     "need_day": "कम से कम एक दिन चुनें।",
     "need_day_group": "अन्य समय के हर सेट के लिए कम से कम एक दिन चुनें।",
+    "slot_n": "समय-खंड {n}",
+    "add_slot": "समय-खंड जोड़ें",
+    "slots_overlap": "समय-खंड आपस में टकराते हैं: {a} और {b}।",
+    "slots_sun_hint": "सूर्योदय या सूर्यास्त वाले समय-खंड साल भर बदलते रहते हैं और टकरा सकते हैं। समय जाँच लें।",
     "per_day": "कुछ दिनों पर अलग समय",
     "per_day_hint": "जैसे सप्ताहांत में थोड़ा देर से",
     "main_days": "ऊपर का समय इन दिनों पर लागू है:",
@@ -545,6 +561,10 @@ const TC_I18N = {
     "need_device": "Elige al menos un dispositivo.",
     "need_day": "Elige al menos un día.",
     "need_day_group": "Elige al menos un día para cada grupo de otros horarios.",
+    "slot_n": "Franja {n}",
+    "add_slot": "Añadir franja",
+    "slots_overlap": "Las franjas se solapan: {a} y {b}.",
+    "slots_sun_hint": "Las franjas con amanecer o atardecer cambian a lo largo del año y pueden solaparse. Revisa las horas.",
     "per_day": "Otros horarios algunos días",
     "per_day_hint": "Por ejemplo, más tarde el fin de semana",
     "main_days": "Los horarios de arriba se usan:",
@@ -654,6 +674,10 @@ const TC_I18N = {
     "need_device": "اختر جهازًا واحدًا على الأقل.",
     "need_day": "اختر يومًا واحدًا على الأقل.",
     "need_day_group": "اختر يومًا واحدًا على الأقل لكل مجموعة من الأوقات الأخرى.",
+    "slot_n": "الفترة {n}",
+    "add_slot": "إضافة فترة",
+    "slots_overlap": "الفترات متداخلة: {a} و{b}.",
+    "slots_sun_hint": "الفترات المرتبطة بالشروق أو الغروب تتغير خلال العام وقد تتداخل. تحقق من الأوقات.",
     "per_day": "أوقات مختلفة في بعض الأيام",
     "per_day_hint": "مثلًا في وقت لاحق في عطلة نهاية الأسبوع",
     "main_days": "الأوقات أعلاه تُستخدم في:",
@@ -763,6 +787,10 @@ const TC_I18N = {
     "need_device": "Choisissez au moins un appareil.",
     "need_day": "Choisissez au moins un jour.",
     "need_day_group": "Choisissez au moins un jour pour chaque groupe d’autres horaires.",
+    "slot_n": "Plage {n}",
+    "add_slot": "Ajouter une plage",
+    "slots_overlap": "Les plages se chevauchent : {a} et {b}.",
+    "slots_sun_hint": "Les plages au lever ou au coucher du soleil varient au fil de l’année et peuvent alors se chevaucher. Vérifiez les heures.",
     "per_day": "Autres horaires certains jours",
     "per_day_hint": "Par exemple plus tard le week-end",
     "main_days": "Les horaires ci-dessus s’appliquent :",
@@ -872,6 +900,10 @@ const TC_I18N = {
     "need_device": "অন্তত একটি ডিভাইস বেছে নিন।",
     "need_day": "অন্তত একটি দিন বেছে নিন।",
     "need_day_group": "অন্য সময়ের প্রতিটি সেটের জন্য অন্তত একটি দিন বেছে নিন।",
+    "slot_n": "সময়-পর্ব {n}",
+    "add_slot": "সময়-পর্ব যোগ করুন",
+    "slots_overlap": "সময়-পর্বগুলো মিলে যাচ্ছে: {a} ও {b}।",
+    "slots_sun_hint": "সূর্যোদয় বা সূর্যাস্তের সময়-পর্ব সারা বছর বদলায় এবং মিলে যেতে পারে। সময়গুলো যাচাই করুন।",
     "per_day": "কিছু দিনে ভিন্ন সময়",
     "per_day_hint": "যেমন সপ্তাহান্তে একটু দেরিতে",
     "main_days": "উপরের সময় প্রযোজ্য:",
@@ -981,6 +1013,10 @@ const TC_I18N = {
     "need_device": "Escolha pelo menos um dispositivo.",
     "need_day": "Escolha pelo menos um dia.",
     "need_day_group": "Escolha pelo menos um dia para cada grupo de outros horários.",
+    "slot_n": "Período {n}",
+    "add_slot": "Adicionar período",
+    "slots_overlap": "Os períodos se sobrepõem: {a} e {b}.",
+    "slots_sun_hint": "Períodos com nascer ou pôr do sol mudam ao longo do ano e podem se sobrepor. Confira os horários.",
     "per_day": "Horários diferentes em alguns dias",
     "per_day_hint": "Por exemplo, mais tarde no fim de semana",
     "main_days": "Os horários acima valem em:",
@@ -1090,6 +1126,10 @@ const TC_I18N = {
     "need_device": "Выберите хотя бы одно устройство.",
     "need_day": "Выберите хотя бы один день.",
     "need_day_group": "Выберите хотя бы один день для каждого набора другого времени.",
+    "slot_n": "Интервал {n}",
+    "add_slot": "Добавить интервал",
+    "slots_overlap": "Интервалы пересекаются: {a} и {b}.",
+    "slots_sun_hint": "Интервалы с восходом или закатом смещаются в течение года и могут пересечься. Проверьте время.",
     "per_day": "Другое время в некоторые дни",
     "per_day_hint": "Например, позже в выходные",
     "main_days": "Время выше действует в дни:",
@@ -1199,6 +1239,10 @@ const TC_I18N = {
     "need_device": "کم از کم ایک ڈیوائس منتخب کریں۔",
     "need_day": "کم از کم ایک دن منتخب کریں۔",
     "need_day_group": "دیگر اوقات کے ہر سیٹ کے لیے کم از کم ایک دن منتخب کریں۔",
+    "slot_n": "وقت کا حصہ {n}",
+    "add_slot": "وقت کا حصہ شامل کریں",
+    "slots_overlap": "وقت کے حصے آپس میں ٹکراتے ہیں: {a} اور {b}۔",
+    "slots_sun_hint": "طلوع یا غروبِ آفتاب والے حصے سال بھر بدلتے رہتے ہیں اور ٹکرا سکتے ہیں۔ اوقات چیک کر لیں۔",
     "per_day": "کچھ دنوں میں مختلف اوقات",
     "per_day_hint": "مثلاً ویک اینڈ پر ذرا دیر سے",
     "main_days": "اوپر والے اوقات ان دنوں میں:",
@@ -1308,6 +1352,10 @@ const TC_I18N = {
     "need_device": "Pilih minimal satu perangkat.",
     "need_day": "Pilih minimal satu hari.",
     "need_day_group": "Pilih minimal satu hari untuk setiap set waktu lain.",
+    "slot_n": "Slot waktu {n}",
+    "add_slot": "Tambah slot waktu",
+    "slots_overlap": "Slot waktu tumpang tindih: {a} dan {b}.",
+    "slots_sun_hint": "Slot dengan matahari terbit atau terbenam bergeser sepanjang tahun dan bisa tumpang tindih. Periksa waktunya.",
     "per_day": "Waktu berbeda di beberapa hari",
     "per_day_hint": "Misalnya lebih larut di akhir pekan",
     "main_days": "Waktu di atas berlaku pada:",
@@ -1369,6 +1417,7 @@ const TC_I18N = {
 };
 
 const TC_DURATION_PRESETS = [5, 10, 15, 30, 60, 120, 240];
+const TC_MAX_SLOTS = 4;
 
 const tcEsc = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({
@@ -1752,6 +1801,13 @@ class TimercardCard extends HTMLElement {
   }
 
   _groupText(group, verbs) {
+    if (group.slots && group.slots.length > 1) {
+      return group.slots.map((slot) => this._slotText(slot, verbs)).join(" · ");
+    }
+    return this._slotText(group.slots?.[0] || group, verbs);
+  }
+
+  _slotText(group, verbs) {
     const part = (verb, when, which) => {
       const pos = this._posText(group, which, true);
       const label = this._verb(verb).toLowerCase() + (pos ? ` (${pos})` : "");
@@ -1800,7 +1856,7 @@ class TimercardCard extends HTMLElement {
   /** The main times plus any "other times", each with its own next moments. */
   _groups(timer) {
     const action = this._actionOf(timer);
-    const raw = [{ days: timer.days || [], on: timer.on, off: timer.off }, ...(timer.overrides || [])];
+    const raw = [{ days: timer.days || [], on: timer.on, off: timer.off, periods: timer.periods }, ...(timer.overrides || [])];
     return raw.map((g, i) => ({
       action,
       entities: timer.entities,
@@ -1810,6 +1866,15 @@ class TimercardCard extends HTMLElement {
       off: g.off || { mode: "none" },
       next_on: timer.groups?.[i]?.next_on ?? (i === 0 ? timer.next_on : null),
       next_off: timer.groups?.[i]?.next_off ?? (i === 0 ? timer.next_off : null),
+      slots: (g.periods?.length ? g.periods : [{ on: g.on, off: g.off }]).map((p, j) => ({
+        action,
+        entities: timer.entities,
+        options: timer.options,
+        on: p.on,
+        off: p.off || { mode: "none" },
+        next_on: timer.groups?.[i]?.periods?.[j]?.next_on ?? null,
+        next_off: timer.groups?.[i]?.periods?.[j]?.next_off ?? null,
+      })),
     }));
   }
 
@@ -1868,21 +1933,22 @@ class TimercardCard extends HTMLElement {
 
     const arrow = this._rtl ? "mdi:arrow-left-thick" : "mdi:arrow-right-thick";
     const shows = (g) => (g.action === "off" ? "off" : g.action === "on" || g.off.mode === "none" ? "on" : "both");
-    const events = groups.map((g) => {
-      const show = shows(g);
-      return `
+    const events = groups.map((g) => `
         ${multi ? `<div class="group-label"><ha-icon icon="mdi:calendar-range"></ha-icon>${tcEsc(this._daysLabel(g.days))}</div>` : ""}
-        <div class="events">
-          ${show !== "off" ? this._eventBox(g, "on", verbs) : ""}
-          ${show === "both" ? `<ha-icon class="arrow" icon="${arrow}"></ha-icon>` : ""}
-          ${show !== "on" ? this._eventBox(g, "off", verbs) : ""}
-        </div>`;
-    }).join("");
+        ${g.slots.map((slot) => {
+          const show = shows(slot);
+          return `
+            <div class="events">
+              ${show !== "off" ? this._eventBox(slot, "on", verbs) : ""}
+              ${show === "both" ? `<ha-icon class="arrow" icon="${arrow}"></ha-icon>` : ""}
+              ${show !== "on" ? this._eventBox(slot, "off", verbs) : ""}
+            </div>`;
+        }).join("")}`).join("");
 
-    // The bar shows the times that apply today.
+    // The bar shows the times that apply today: one green piece per slot.
     const today = this._todayWeekday();
     const barGroup = groups.find((g) => g.days.includes(today)) || groups[0];
-    const bar = this._renderBar(barGroup, shows(barGroup));
+    const bar = this._barHTML(barGroup.slots.map((slot) => this._barSegments(slot, shows(slot))).join(""));
 
     let status;
     if (!enabled) status = `<ha-icon icon="mdi:pause-circle-outline"></ha-icon>${tcEsc(this._t("paused"))}`;
@@ -1968,12 +2034,13 @@ class TimercardCard extends HTMLElement {
     return iso ? this._parts(iso).minutes : null;
   }
 
-  _renderBar(timer, show) {
+  /** Green piece(s) / marks on the 24 h bar for one time slot. */
+  _barSegments(timer, show) {
     const pct = (m) => `${((m / 1440) * 100).toFixed(2)}%`;
     if (show === "off") {
       const off = this._minuteOf(timer, "off");
       if (off === null) return "";
-      return this._barHTML(`<div class="mark off" style="left:${pct(off)}"></div>`);
+      return `<div class="mark off" style="left:${pct(off)}"></div>`;
     }
     const on = this._minuteOf(timer, "on");
     if (on === null) return "";
@@ -1987,7 +2054,7 @@ class TimercardCard extends HTMLElement {
     } else {
       segs = `<div class="mark" style="left:${pct(on)}"></div>`;
     }
-    return this._barHTML(segs);
+    return segs;
   }
 
   _barHTML(segs) {
@@ -2012,16 +2079,39 @@ class TimercardCard extends HTMLElement {
       on: { type: "time", time: "19:00", offset: 0 },
       off: { mode: "time", type: "time", time: "23:00", offset: 0, duration: 60 },
       options: this._draftOptions({}),
+      more: [],
       overrides: [],
       action: "on_off",
     };
   }
 
   _fillSpecs(group) {
+    // Time slots: the first one is on/off (as before 1.6), the others "more".
+    const slots = group.periods?.length ? group.periods : [{ on: group.on, off: group.off }];
+    const fill = (slot) => ({
+      on: { type: "time", time: "19:00", offset: 0, ...(slot.on || {}) },
+      off: this._fillOff(slot.off),
+    });
+    const [first, ...rest] = slots.map(fill);
+    return { days: [...(group.days || [])], ...first, more: rest };
+  }
+
+  /** The time slots of a draft group as {on, off} objects (first one included). */
+  _slotsOf(group) {
+    return [{ on: group.on, off: group.off }, ...(group.more || [])];
+  }
+
+  /** A sensible new slot: an hour after the last one ends, two hours long. */
+  _newSlot(group) {
+    const slots = this._slotsOf(group);
+    const last = slots[slots.length - 1];
+    const lastEnd = last.off.mode === "time" && (last.off.type || "time") === "time"
+      ? tcMinutes(last.off.time)
+      : tcMinutes(last.on.time) + 60;
+    const start = (lastEnd + 60) % 1440;
     return {
-      days: [...(group.days || [])],
-      on: { type: "time", time: "19:00", offset: 0, ...(group.on || {}) },
-      off: this._fillOff(group.off),
+      on: { type: "time", time: tcHHMM(start), offset: 0 },
+      off: { mode: "time", type: "time", time: tcHHMM(start + 120), offset: 0, duration: 60 },
     };
   }
 
@@ -2055,7 +2145,7 @@ class TimercardCard extends HTMLElement {
         name: d.name || "",
         enabled: d.enabled !== false,
         entities: d.entities || [],
-        ...this._fillSpecs({ days: d.days || [0, 1, 2, 3, 4, 5, 6], on: d.on, off: d.off }),
+        ...this._fillSpecs({ days: d.days || [0, 1, 2, 3, 4, 5, 6], on: d.on, off: d.off, periods: d.periods }),
         options: this._draftOptions(d),
         overrides: (d.overrides || []).map((o) => this._fillSpecs(o)),
         action: this._actionOf(d),
@@ -2084,7 +2174,47 @@ class TimercardCard extends HTMLElement {
     if (!d.entities.length) errors.push(this._t("need_device"));
     if (!d.days.length) errors.push(this._t("need_day"));
     if (d.overrides.some((o) => !o.days.length)) errors.push(this._t("need_day_group"));
+    for (const group of [d, ...d.overrides]) {
+      const overlap = this._slotsOverlap(d.action, this._slotsOf(group));
+      if (overlap) {
+        errors.push(this._t("slots_overlap", { a: overlap[0], b: overlap[1] }));
+        break;
+      }
+    }
     return errors;
+  }
+
+  /** Two overlapping slots as "HH:MM–HH:MM" texts, or null (fixed times only). */
+  _slotsOverlap(action, slots) {
+    const fixed = (spec) => ((spec?.type || "time") === "time" ? tcMinutes(spec.time) : null);
+    const ranges = [];
+    for (const { on, off } of slots) {
+      if (action === "off") {
+        const point = fixed(off);
+        if (point !== null) ranges.push([point, point]);
+        continue;
+      }
+      const start = fixed(on);
+      if (start === null) continue;
+      if (action === "on" || off.mode === "none") ranges.push([start, start]);
+      else if (off.mode === "duration") ranges.push([start, start + Math.max(1, parseInt(off.duration, 10) || 1)]);
+      else {
+        const end = fixed(off);
+        if (end === null) continue;
+        ranges.push([start, end > start ? end : end + 1440]);
+      }
+    }
+    ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const text = ([a, b]) => (a === b ? tcHHMM(a) : `${tcHHMM(a)}–${tcHHMM(b % 1440)}`);
+    for (let i = 0; i < ranges.length - 1; i += 1) {
+      if (ranges[i + 1][0] === ranges[i][0] || ranges[i + 1][0] < ranges[i][1]) return [text(ranges[i]), text(ranges[i + 1])];
+    }
+    if (ranges.length > 1) {
+      const first = ranges[0];
+      const last = ranges[ranges.length - 1];
+      if (last[1] > 1440 && last[1] - 1440 > first[0]) return [text(last), text(first)];
+    }
+    return null;
   }
 
   _segmented(name, options, value, extraClass = "") {
@@ -2378,6 +2508,35 @@ class TimercardCard extends HTMLElement {
     }).join("")}</div>`;
   }
 
+  /** Trash button for a time slot (only shown when a group has more than one). */
+  _slotTrash(gi, si) {
+    return `<button type="button" class="icon-btn slot-trash" data-action="remove-slot" data-group="${gi}" data-index="${si}" aria-label="${tcEsc(this._t("remove"))}" title="${tcEsc(this._t("remove"))}"><ha-icon icon="mdi:delete-outline"></ha-icon></button>`;
+  }
+
+  /** Extra time slots (2, 3, 4) of a group plus the "Add time slot" button. */
+  _moreSlots(gi, group, verbs, prefix) {
+    const action = this._draft.action;
+    const more = group.more || [];
+    const blocks = more.map((slot, j) => {
+      const p = `${prefix}more.${j}`;
+      return `
+        <div class="slot">
+          <div class="slot-head"><ha-icon icon="mdi:clock-plus-outline"></ha-icon><span>${tcEsc(this._t("slot_n", { n: j + 2 }))}</span><span class="spacer"></span>${this._slotTrash(gi, j + 1)}</div>
+          ${action !== "off" ? `
+            <div class="sub-title on"><ha-icon icon="mdi:power"></ha-icon>${tcEsc(this._verb(verbs.on))}</div>
+            ${this._momentEditor(`${p}.on`, slot.on)}` : ""}
+          ${action !== "on" ? `
+            <div class="sub-title off"><ha-icon icon="mdi:power-off"></ha-icon>${tcEsc(this._verb(verbs.off))}</div>
+            ${this._offEditor(`${p}.off`, slot, verbs)}` : ""}
+        </div>`;
+    }).join("");
+    const slots = this._slotsOf(group);
+    const sunUsed = slots.length > 1 && slots.some((s) => (s.on.type || "time") !== "time" || (s.off.mode === "time" && (s.off.type || "time") !== "time"));
+    return `${blocks}
+      ${slots.length < TC_MAX_SLOTS ? `<button type="button" class="text-btn add-slot" data-action="add-slot" data-group="${gi}"><ha-icon icon="mdi:plus"></ha-icon>${tcEsc(this._t("add_slot"))}</button>` : ""}
+      ${sunUsed ? `<div class="hint small">${tcEsc(this._t("slots_sun_hint"))}</div>` : ""}`;
+  }
+
   _overrideBlock(o, i, verbs) {
     return `
       <div class="override">
@@ -2389,12 +2548,16 @@ class TimercardCard extends HTMLElement {
         </div>
         <div class="label">${tcEsc(this._t("other_days"))}</div>
         ${this._dayToggles(i)}
-        ${this._draft.action !== "off" ? `
-          <div class="sub-title on"><ha-icon icon="mdi:power"></ha-icon>${tcEsc(this._verb(verbs.on))}</div>
-          ${this._momentEditor(`overrides.${i}.on`, o.on)}` : ""}
-        ${this._draft.action !== "on" ? `
-          <div class="sub-title off"><ha-icon icon="mdi:power-off"></ha-icon>${tcEsc(this._verb(verbs.off))}</div>
-          ${this._offEditor(`overrides.${i}.off`, o, verbs)}` : ""}
+        <div class="slot first">
+          ${(o.more || []).length ? `<div class="slot-head"><ha-icon icon="mdi:clock-outline"></ha-icon><span>${tcEsc(this._t("slot_n", { n: 1 }))}</span><span class="spacer"></span>${this._slotTrash(i, 0)}</div>` : ""}
+          ${this._draft.action !== "off" ? `
+            <div class="sub-title on"><ha-icon icon="mdi:power"></ha-icon>${tcEsc(this._verb(verbs.on))}</div>
+            ${this._momentEditor(`overrides.${i}.on`, o.on)}` : ""}
+          ${this._draft.action !== "on" ? `
+            <div class="sub-title off"><ha-icon icon="mdi:power-off"></ha-icon>${tcEsc(this._verb(verbs.off))}</div>
+            ${this._offEditor(`overrides.${i}.off`, o, verbs)}` : ""}
+        </div>
+        ${this._moreSlots(i, o, verbs, `overrides.${i}.`)}
       </div>`;
   }
 
@@ -2406,7 +2569,10 @@ class TimercardCard extends HTMLElement {
     const perDay = d.overrides.length > 0;
     if (!verbs.hasOff) d.action = "on";
     const action = d.action;
-    const badge = perDay ? `<span class="badge">${tcEsc(d.days.length ? this._daysLabel(d.days) : "…")}</span>` : "";
+    const multiSlot = (d.more || []).length > 0;
+    const badge = (perDay ? `<span class="badge">${tcEsc(d.days.length ? this._daysLabel(d.days) : "…")}</span>` : "")
+      + (multiSlot ? `<span class="badge slot-badge">${tcEsc(this._t("slot_n", { n: 1 }))}</span>` : "");
+    const firstTrash = multiSlot ? this._slotTrash(-1, 0) : "";
 
     this.shadowRoot.innerHTML = `
       <style>${TC_STYLES}</style>
@@ -2434,17 +2600,22 @@ class TimercardCard extends HTMLElement {
 
           ${action !== "off" ? `
           <section class="step step-on">
-            <div class="step-title"><span class="num on"><ha-icon icon="mdi:power"></ha-icon></span>${tcEsc(this._verb(verbs.on))}${badge}</div>
+            <div class="step-title"><span class="num on"><ha-icon icon="mdi:power"></ha-icon></span>${tcEsc(this._verb(verbs.on))}${badge}${firstTrash}</div>
             ${this._momentEditor("on", d.on)}
             ${this._optionsEditor()}
           </section>` : ""}
 
           ${action !== "on" ? `
           <section class="step step-off">
-            <div class="step-title"><span class="num off"><ha-icon icon="mdi:power-off"></ha-icon></span>${tcEsc(this._verb(verbs.off))}${badge}</div>
+            <div class="step-title"><span class="num off"><ha-icon icon="mdi:power-off"></ha-icon></span>${tcEsc(this._verb(verbs.off))}${badge}${action === "off" ? firstTrash : ""}</div>
             ${this._offEditor("off", d, verbs)}
             ${this._positionEditor("off")}
           </section>` : ""}
+
+          ${multiSlot ? `
+          <section class="step slots">
+            ${this._moreSlots(-1, d, verbs, "")}
+          </section>` : `<div class="add-slot-row">${this._moreSlots(-1, d, verbs, "")}</div>`}
 
           <section class="step">
             <div class="step-title"><span class="num"><ha-icon icon="mdi:calendar-week"></ha-icon></span>${tcEsc(this._t("step_days"))}</div>
@@ -2523,7 +2694,12 @@ class TimercardCard extends HTMLElement {
   _draftAsTimer() {
     const d = this._draft;
     const verbs = this._verbsFor(d.entities);
-    return { ...d, action: verbs.hasOff ? d.action : "on" };
+    const withPeriods = (group) => ({ ...group, periods: this._slotsOf(group) });
+    return {
+      ...withPeriods(d),
+      action: verbs.hasOff ? d.action : "on",
+      overrides: d.overrides.map(withPeriods),
+    };
   }
 
   _resolve(path) {
@@ -2586,7 +2762,7 @@ class TimercardCard extends HTMLElement {
       const weekend = [5, 6];
       d.days = d.days.filter((x) => !weekend.includes(x));
       if (!d.days.length) d.days = [0, 1, 2, 3, 4];
-      d.overrides = [{ days: weekend, on: tcClone(d.on), off: tcClone(d.off) }];
+      d.overrides = [{ days: weekend, on: tcClone(d.on), off: tcClone(d.off), more: tcClone(d.more || []) }];
     } else {
       // Back to one set of times: those days use the main times again.
       d.days = [...new Set([...d.days, ...d.overrides.flatMap((o) => o.days)])].sort((a, b) => a - b);
@@ -2760,8 +2936,32 @@ class TimercardCard extends HTMLElement {
         d.days = el.dataset.days.split(",").map(Number);
         this._renderEditor();
         break;
+      case "add-slot": {
+        const gi = parseInt(el.dataset.group, 10);
+        const group = gi < 0 ? d : d.overrides[gi];
+        group.more = group.more || [];
+        if (this._slotsOf(group).length < TC_MAX_SLOTS) group.more.push(this._newSlot(group));
+        this._renderEditor();
+        break;
+      }
+      case "remove-slot": {
+        const gi = parseInt(el.dataset.group, 10);
+        const si = parseInt(el.dataset.index, 10);
+        const group = gi < 0 ? d : d.overrides[gi];
+        if (si === 0) {
+          // Removing the first slot: the second one becomes the first.
+          const [next, ...rest] = group.more;
+          group.on = next.on;
+          group.off = next.off;
+          group.more = rest;
+        } else {
+          group.more.splice(si - 1, 1);
+        }
+        this._renderEditor();
+        break;
+      }
       case "add-override":
-        d.overrides.push({ days: [], on: tcClone(d.on), off: tcClone(d.off) });
+        d.overrides.push({ days: [], on: tcClone(d.on), off: tcClone(d.off), more: tcClone(d.more || []) });
         this._renderEditor();
         break;
       case "remove-override": {
@@ -2875,11 +3075,13 @@ class TimercardCard extends HTMLElement {
       days: [...d.days].sort((a, b) => a - b),
       on: clean(d.on),
       off: cleanOff(d.off),
+      periods: this._slotsOf(d).map((slot) => ({ on: clean(slot.on), off: cleanOff(slot.off) })),
       options,
       overrides: d.overrides.map((o) => ({
         days: [...o.days].sort((a, b) => a - b),
         on: clean(o.on),
         off: cleanOff(o.off),
+        periods: this._slotsOf(o).map((slot) => ({ on: clean(slot.on), off: cleanOff(slot.off) })),
       })),
     };
   }
@@ -3175,6 +3377,20 @@ const TC_STYLES = `
   .sub-title.on { color: var(--tc-on); }
   .sub-title.off { color: var(--tc-off); border-top: 1px dashed var(--tc-line); padding-top: 10px; }
   .add-override { align-self: flex-start; }
+  .slot { display: flex; flex-direction: column; gap: 10px; }
+  .override .slot:not(.first), .step.slots .slot {
+    border: 1px solid var(--tc-line); border-radius: 10px; padding: 10px 12px;
+    border-inline-start: 4px solid var(--tc-accent);
+  }
+  .slot-head { display: flex; align-items: center; gap: 8px; font-weight: 500; margin-block: -4px; margin-inline-end: -6px; }
+  .slot-head ha-icon { color: var(--tc-accent); }
+  .slot-trash { margin-inline-start: 4px; margin-block: -6px; }
+  .step-title .slot-trash { margin-inline-start: auto; }
+  .step-title .badge ~ .slot-trash { margin-inline-start: 4px; }
+  .step-title .badge + .slot-badge { margin-inline-start: 6px; }
+  .add-slot-row { display: flex; flex-direction: column; gap: 6px; margin-top: -4px; }
+  .add-slot { align-self: flex-start; }
+  .step.slots { gap: 10px; }
   .summary ul { margin: 4px 0 0; padding-inline-start: 18px; }
   .summary {
     display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: var(--tc-radius);

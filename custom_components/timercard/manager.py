@@ -9,14 +9,15 @@ import logging
 from typing import Any
 import uuid
 
-from homeassistant.const import ATTR_ENTITY_ID
-from homeassistant.core import CALLBACK_TYPE, Context, HomeAssistant, callback
+from homeassistant.const import ATTR_ENTITY_ID, EVENT_HOMEASSISTANT_STARTED
+from homeassistant.core import CALLBACK_TYPE, Context, CoreState, Event, HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_point_in_utc_time
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    ACTION_ON_OFF,
     DOMAIN,
     DOMAIN_ACTIONS,
     EVENT_OFF,
@@ -26,7 +27,7 @@ from .const import (
     STORAGE_KEY,
     STORAGE_VERSION,
 )
-from .schedule import describe_next, next_moment
+from .schedule import describe_next, is_active, next_moment
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -111,6 +112,7 @@ class TimerManager:
         self.timers: dict[str, dict[str, Any]] = {}
         self._unsubs: dict[str, dict[str, CALLBACK_TYPE]] = {}
         self._listeners: list[Callable[[], None]] = []
+        self._start_unsub: CALLBACK_TYPE | None = None
 
     # ------------------------------------------------------------------ setup
     async def async_load(self) -> None:
@@ -134,6 +136,41 @@ class TimerManager:
         self.timers = {timer["id"]: timer for timer in data.get("timers", [])}
         for timer_id in self.timers:
             self._schedule(timer_id)
+
+    @callback
+    def async_start(self) -> CALLBACK_TYPE | None:
+        """When Home Assistant has started, switch on what should be on now.
+
+        If Home Assistant (re)starts in the middle of a time slot, for example
+        at 16:00 during 15:34–23:30, the devices are turned on. Only at the
+        start of Home Assistant, not when Timercard is added or reloaded.
+        Returns an unsubscribe callback.
+        """
+        if self.hass.state is CoreState.running:
+            return None
+        self._start_unsub = self.hass.bus.async_listen_once(
+            EVENT_HOMEASSISTANT_STARTED, self._async_restore_active
+        )
+
+        @callback
+        def _unsub() -> None:
+            if self._start_unsub is not None:
+                self._start_unsub()
+                self._start_unsub = None
+
+        return _unsub
+
+    async def _async_restore_active(self, _event: Event | None = None) -> None:
+        self._start_unsub = None  # fired: nothing left to unsubscribe
+        now = dt_util.utcnow()
+        for timer in list(self.timers.values()):
+            if (
+                timer.get("enabled", True)
+                and timer.get("action", ACTION_ON_OFF) == ACTION_ON_OFF
+                and is_active(self.hass, timer, now)
+            ):
+                _LOGGER.debug("Timer %s is in a time slot at startup: on", timer.get("name"))
+                await self._async_execute(timer, EVENT_ON)
 
     @callback
     def async_shutdown(self) -> None:

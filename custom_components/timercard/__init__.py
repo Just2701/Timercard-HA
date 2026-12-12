@@ -108,6 +108,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await manager.async_load()
     hass.data[DOMAIN] = manager
     entry.async_on_unload(manager.async_shutdown)
+    if (unsub_start := manager.async_start()) is not None:
+        entry.async_on_unload(unsub_start)
 
     await _async_register_frontend(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

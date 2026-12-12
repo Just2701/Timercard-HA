@@ -84,6 +84,27 @@ keeps them, and they are part of every Home Assistant backup.
    `http://<your-home-assistant>:8123/timercard_static/timercard-card.js`.
    If you get an error instead of code, the integration is not set up (step 1).
 
+## Several time slots per day
+
+Under the *Turn off* part there is **+ Add time slot**. Every time slot has
+its own on and off moment, for example 07:30–09:00 **and** 15:34–23:30 for
+one socket, so you don't need two timers. Up to 4 time slots per group of
+days; remove one with its bin icon.
+
+- Time slots may not overlap; the card tells you which ones do. Only the
+  last slot of the day may run past midnight (e.g. 12:00–14:00 and
+  22:00–06:00).
+- Slots with sunrise/sunset move through the year, so they are not checked
+  for overlap; check the times yourself.
+- Combine it with **different times on some days**: each block of other
+  days has its own time slots. Example: Mon–Sat 07:30–09:00 and
+  15:34–23:30, Sunday only 15:34–23:30.
+- With *Only turn on* / *Only turn off* every slot is one moment, e.g. two
+  "turn on" moments a day.
+
+For automations, the timer's switch entity has a `periods` attribute; `on`
+and `off` stay equal to the first time slot.
+
 ## Different times on some days
 
 At the bottom of **On which days?** there is a switch **Different times on
@@ -144,8 +165,9 @@ with `timer_id`, `name`, `event` (`on`/`off`) and `entities`.
 
 - The days you select are the days the timer **starts**. A Friday timer
   from 22:00 to 06:00 turns off on Saturday morning.
-- If Home Assistant is not running at the moment a timer should fire,
-  that moment is skipped (it is not caught up after a restart).
+- If Home Assistant (re)starts in the middle of a time slot (e.g. at 16:00
+  during 15:34–23:30), the devices are turned on once it has started.
+  Other moments that passed while Home Assistant was off are skipped.
 - Times are in your Home Assistant time zone.
 
 ## Translations

@@ -70,6 +70,8 @@ class TimerSwitch(SwitchEntity):
             "on": info.get("on"),
             "off": info.get("off"),
             "overrides": info.get("overrides", []),
+            "periods": info.get("periods")
+            or [{"on": info.get("on"), "off": info.get("off")}],
             "next_on": info.get("next_on"),
             "next_off": info.get("next_off"),
             "active": info.get("active"),

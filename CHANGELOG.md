@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.6.0
+
+- **Several time slots per day**: one timer can now switch e.g.
+  07:30–09:00 and 15:34–23:30 (up to 4 slots). Use **+ Add time slot** in
+  the editor; it also works inside "different times on some days", so e.g.
+  Sunday can have only the evening slot.
+- Overlapping time slots are refused with a clear message (fixed times; the
+  last slot may run past midnight). Slots with sunrise/sunset get a hint
+  instead, because they move through the year.
+- The timer shows every slot as its own ON → OFF row and one green piece per
+  slot on the 24-hour bar.
+- When Home Assistant starts in the middle of a time slot, the devices are
+  turned on.
+- Existing timers keep working unchanged; `on`/`off` stay equal to the
+  first slot and the switch entity gets a `periods` attribute.
+
 ## 1.5.0
 
 - Blinds and other covers: choose **how far they open** and **how far they

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 DOMAIN: Final = "timercard"
-VERSION: Final = "1.5.0"
+VERSION: Final = "1.6.0"
 
 STORAGE_KEY: Final = DOMAIN
 STORAGE_VERSION: Final = 1
@@ -33,6 +33,9 @@ ACTION_ON_OFF: Final = "on_off"
 ACTION_ON: Final = "on"
 ACTION_OFF: Final = "off"
 ACTIONS: Final = (ACTION_ON_OFF, ACTION_ON, ACTION_OFF)
+
+# Time slots ("periods") per group of days, e.g. 07:30–09:00 and 15:34–23:30
+MAX_PERIODS: Final = 4
 
 EVENT_ON: Final = "on"
 EVENT_OFF: Final = "off"
